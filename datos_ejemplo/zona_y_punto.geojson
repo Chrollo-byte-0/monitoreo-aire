@@ -1,0 +1,52 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Zona urbana (ejemplo GeoJSON)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -93.15,
+       16.775
+      ],
+      [
+       -93.085,
+       16.778
+      ],
+      [
+       -93.08,
+       16.73
+      ],
+      [
+       -93.145,
+       16.722
+      ],
+      [
+       -93.15,
+       16.775
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Mirador (ejemplo)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.1,
+     16.79,
+     712.3
+    ]
+   }
+  }
+ ]
+}

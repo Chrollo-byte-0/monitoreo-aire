@@ -1,0 +1,64 @@
+:root { color-scheme: light; --fondo:#f4f6f7; --superficie:#fff; --texto:#17222b; --suave:#5b6b77; --linea:#d9e0e5;
+  --marca:#17586f; --marca-2:#1c6e8c; --peligro:#b3261e; --radio:10px; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fondo); color:var(--texto); font-size:15px; }
+h1 { font-size:1.45rem; margin:0 0 4px; } h2 { font-size:1.08rem; margin:0 0 12px; } h3 { font-size:.95rem; margin:14px 0 8px; }
+p { margin:0 0 10px; } a { color:var(--marca-2); }
+.marco { display:grid; grid-template-columns:220px 1fr; min-height:100vh; }
+.lateral { background:var(--marca); color:#fff; padding:18px 12px; display:flex; flex-direction:column; gap:3px; }
+.lateral .logo { font-weight:700; font-size:1.15rem; padding:0 10px 14px; }
+.lateral a { color:#dcebf0; text-decoration:none; padding:8px 10px; border-radius:7px; }
+.lateral a:hover { background:#ffffff1a; } .lateral a.activo { background:#fff; color:var(--marca); font-weight:600; }
+.lateral .usuario { margin-top:auto; padding:12px 10px 0; border-top:1px solid #ffffff33; font-size:.85rem; }
+.lateral .usuario button { margin-top:8px; width:100%; }
+main { padding:22px 26px; min-width:0; }
+.subtitulo { color:var(--suave); margin-bottom:16px; }
+.tarjeta { background:var(--superficie); border:1px solid var(--linea); border-radius:var(--radio); padding:16px; margin-bottom:16px; min-width:0; }
+.rejilla { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); align-items:start; }
+.rejilla > .tarjeta { margin-bottom:0; } .rejilla { margin-bottom:16px; }
+.indicadores { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); margin-bottom:16px; }
+.indicador { background:var(--superficie); border:1px solid var(--linea); border-radius:var(--radio); padding:13px 15px; }
+.indicador .etiqueta { color:var(--suave); font-size:.82rem; } .indicador .cifra { font-size:1.7rem; font-weight:650; margin:2px 0; }
+.indicador .detalle { color:var(--suave); font-size:.78rem; }
+.nivel { display:inline-flex; align-items:center; gap:6px; font-size:.82rem; font-weight:600; white-space:nowrap; }
+.nivel i { width:11px; height:11px; border-radius:50%; display:inline-block; border:1px solid #0003; }
+form.filtros { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; }
+.campo { display:flex; flex-direction:column; gap:4px; font-size:.8rem; color:var(--suave); min-width:130px; }
+.formulario { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); align-items:end; }
+.ancho { grid-column:1/-1; }
+input, select, textarea { font:inherit; font-size:.9rem; padding:7px 9px; border:1px solid #bcc7cf; border-radius:7px; background:#fff; color:var(--texto); width:100%; }
+input[type=checkbox] { width:auto; } input[type=range] { padding:0; }
+.casilla { display:flex; align-items:center; gap:6px; font-size:.85rem; padding:7px 0; }
+button, .boton { font:inherit; font-size:.88rem; border:1px solid var(--marca-2); background:var(--marca-2); color:#fff; padding:7px 14px; border-radius:7px; cursor:pointer; }
+button:hover { filter:brightness(1.1); } button:disabled { opacity:.55; cursor:wait; }
+button.secundario { background:#fff; color:var(--marca-2); } button.peligro { background:#fff; color:var(--peligro); border-color:var(--peligro); }
+button.chico { padding:3px 9px; font-size:.8rem; }
+.acciones { display:flex; gap:8px; flex-wrap:wrap; }
+.tabla-caja { overflow:auto; max-height:460px; border:1px solid var(--linea); border-radius:8px; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--linea); white-space:nowrap; }
+th { background:#eef3f5; position:sticky; top:0; z-index:1; } td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+tr:last-child td { border-bottom:0; }
+.vacio { color:var(--suave); padding:12px; }
+.mapa { height:520px; border-radius:var(--radio); border:1px solid var(--linea); z-index:0; background:#e9eef0; }
+.mapa.bajo { height:380px; }
+.grafica { width:100%; height:360px; } .grafica.alta { height:600px; }
+.leyenda { background:#fffffff0; padding:9px 11px; border-radius:8px; border:1px solid var(--linea); font-size:.78rem; line-height:1.5; max-width:210px; }
+.leyenda .barra { height:12px; width:170px; border:1px solid #0003; margin:3px 0; }
+.leyenda .extremos { display:flex; justify-content:space-between; }
+.aviso { background:#fff6e5; border:1px solid #f0cd8a; border-radius:8px; padding:9px 12px; font-size:.86rem; margin-bottom:12px; }
+.pestanas { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.pestanas button { background:#fff; color:var(--texto); border-color:var(--linea); }
+.pestanas button.activa { background:var(--marca-2); color:#fff; border-color:var(--marca-2); }
+.etiqueta-estacion { font-size:.75rem; font-weight:600; padding:1px 5px; }
+.velo { position:fixed; inset:0; background:#0b1a22aa; display:flex; align-items:center; justify-content:center; z-index:2000; padding:16px; }
+.ventana { background:#fff; border-radius:12px; padding:20px; width:min(760px,100%); max-height:92vh; overflow:auto; }
+.ventana header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px; }
+#avisos { position:fixed; right:16px; bottom:16px; display:flex; flex-direction:column; gap:8px; z-index:3000; max-width:min(440px,92vw); }
+.mensaje { background:#17222b; color:#fff; padding:11px 15px; border-radius:8px; box-shadow:0 4px 16px #0004; font-size:.88rem; }
+.mensaje.error { background:var(--peligro); }
+.acceso { min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--marca); padding:16px; }
+.acceso form { background:#fff; padding:30px; border-radius:14px; width:min(380px,100%); display:grid; gap:12px; }
+ul.errores { max-height:220px; overflow:auto; font-size:.83rem; padding-left:18px; }
+@media (max-width:820px) { .marco { grid-template-columns:1fr; } .lateral { flex-direction:row; flex-wrap:wrap; }
+  .lateral .logo, .lateral .usuario { width:100%; } main { padding:14px; } .rejilla { grid-template-columns:1fr; } }
